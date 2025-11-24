@@ -1,0 +1,96 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+const MicroInterventionScreen = () => {
+  const navigate = useNavigate();
+
+  const interventions = [
+    {
+      title: "Deep Breathing Exercise",
+      description:
+        "Take a slow deep breath in for 4 seconds, hold for 3, and exhale for 5. Repeat this 5 times.",
+    },
+    {
+      title: "Grounding Technique (5-4-3-2-1)",
+      description:
+        "Identify 5 things you can see, 4 things you can touch, 3 things you can hear, 2 things you can smell, and 1 thing you can taste.",
+    },
+    {
+      title: "Positive Affirmations",
+      description:
+        "Repeat: 'I am safe. I am capable. I am doing my best. I deserve peace.'",
+    },
+    {
+      title: "Quick Stretch Routine",
+      description:
+        "Stretch your arms, roll your shoulders, relax your neck, and take 30 seconds to reset your posture.",
+    },
+    {
+      title: "Emotion Labeling",
+      description:
+        "Name what you are feeling right now — e.g., anxious, tired, overwhelmed. This reduces emotional intensity by up to 50%.",
+    },
+  ];
+
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const toggleCard = (index) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      <h1 className="text-3xl font-bold text-indigo-700 mb-4">
+        Micro-Interventions
+      </h1>
+
+      {/* Image Header Placeholder */}
+      <div className="bg-gray-200 h-40 rounded-2xl flex items-center justify-center text-gray-600 mb-6">
+        Image / Illustration Placeholder
+      </div>
+
+      <p className="text-gray-700 mb-4">
+        These short exercises can help calm your mind and reset your emotional
+        balance.
+      </p>
+
+      {/* Intervention Cards */}
+      <div className="space-y-4">
+        {interventions.map((item, index) => (
+          <div
+            key={index}
+            className="bg-white shadow-md rounded-xl p-4 border border-gray-200"
+          >
+            <div
+              className="flex justify-between items-center cursor-pointer"
+              onClick={() => toggleCard(index)}
+            >
+              <h2 classname="text-lg font-semibold text-gray-800">
+                {item.title}
+              </h2>
+
+              <span className="text-indigo-600 font-bold text-xl">
+                {openIndex === index ? "-" : "+"}
+              </span>
+            </div>
+
+            {/* Expanded Text */}
+            {openIndex === index && (
+              <p className="mt-3 text-gray-600">{item.description}</p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Back Button */}
+      <button
+        onClick={() => navigate("/dashboard")}
+        className="w-full mt-6 bg-gray-300 text-gray-800 py-3 rounded-xl hover:bg-gray-400 transition shadow"
+      >
+        Back to Dashboard
+      </button>
+    </div>
+  );
+};
+
+export default MicroInterventionScreen;

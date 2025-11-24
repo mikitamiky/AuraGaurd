@@ -1,0 +1,12 @@
+import React from "react";
+import { useNavigate } from "react-router-dom";
+
+const SplashScreen = () => {
+  const navigate = useNavigate();
+
+  const handleEnter = () => {
+    navigate("/dashboard"); // route to your main dashboard screen
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-600 to-purple-
